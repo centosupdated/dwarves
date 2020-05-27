@@ -61,7 +61,9 @@ make VERBOSE=1 %{?_smp_mflags}
 rm -Rf %{buildroot}
 make install DESTDIR=%{buildroot}
 
-%ldconfig_scriptlets -n %{libname}%{libver}
+%post -n %{libname}%{libver} -p /sbin/ldconfig
+	
+%postun -n %{libname}%{libver} -p /sbin/ldconfig
 
 %files
 %doc README.ctracer

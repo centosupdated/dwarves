@@ -2,13 +2,12 @@
 %define libver 1
 
 Name: dwarves
-Version: 1.15
-Release: 5%{?dist}
+Version: 1.17
+Release: 1%{?dist}
 License: GPLv2
 Summary: Debugging Information Manipulation Tools (pahole & friends)
 URL: http://acmel.wordpress.com
 Source: http://fedorapeople.org/~acme/dwarves/%{name}-%{version}.tar.xz
-Patch: 0001-fprintf-Fixup-handling-classes-with-no-members.patch
 Requires: %{libname}%{libver} = %{version}-%{release}
 BuildRequires: gcc
 BuildRequires: cmake
@@ -50,8 +49,7 @@ Requires: %{libname}%{libver} = %{version}-%{release}
 Debugging information processing library development files.
 
 %prep
-%setup -q -c -n %{name}-%{version}
-%patch -p1
+%setup -q -n %{name}-%{version}
 
 %build
 %cmake .
@@ -120,6 +118,9 @@ make install DESTDIR=%{buildroot}
 %{_libdir}/%{libname}_reorganize.so
 
 %changelog
+* Tue May 26 2020 Jiri Olsa <jolsa@redhat.com> - 1.17-1
+- moving to v1.17 version
+
 * Wed Nov 06 2019 Jiri Olsa <jolsa@redhat.com> - 1.15-5
 - Add libdwarves version dependency to dwarves package
 

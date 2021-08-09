@@ -2,8 +2,8 @@
 %define libver 1
 
 Name: dwarves
-Version: 1.19
-Release: 1%{?dist}
+Version: 1.21
+Release: 0%{?dist}
 License: GPLv2
 Summary: Debugging Information Manipulation Tools (pahole & friends)
 URL: http://acmel.wordpress.com
@@ -134,6 +134,9 @@ make install DESTDIR=%{buildroot}
 %{_libdir}/%{libname}_reorganize.so
 
 %changelog
+* Fri Apr 23 2021 Jiri Olsa <jolsa@redhat.com> - 1.21-0
+- moving to v1.21 version
+
 * Tue May 26 2020 Jiri Olsa <jolsa@redhat.com> - 1.17-1
 - moving to v1.17 version
 

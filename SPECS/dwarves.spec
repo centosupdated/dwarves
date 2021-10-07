@@ -3,7 +3,7 @@
 
 Name: dwarves
 Version: 1.21
-Release: 1%{?dist}
+Release: 1.1%{?dist}
 License: GPLv2
 Summary: Debugging Information Manipulation Tools (pahole & friends)
 URL: http://acmel.wordpress.com
